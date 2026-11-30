@@ -84,7 +84,7 @@
   "dependencies": {
     "@xyflow/react": "^12.12.1",
     "html-to-image": "1.11.13",
-    "lucide-react": "^1.70.0"
+    "lucide-react": "^1.81.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
