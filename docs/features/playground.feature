@@ -200,7 +200,7 @@ Feature: Playground web app
 
 
   @NOP-PG-047
-  Scenario: An embed tip on the network points to the embed code until it is closed
+  Scenario: An embed tip on the network points to the embed code until it is closed or followed
     Given a browser that has never been shown the embed tip (first visit)
     When the visitor starts exploring (the welcome card is closed, or was seen before)
     Then the tip is not there yet, and 10 seconds later it slides in from below (no slide with reduced motion)
@@ -213,6 +213,8 @@ Feature: Playground web app
     And it stays while the visitor switches networks
     When the visitor closes the tip
     Then it is gone
+    When the visitor follows its link instead
+    Then the example page opens in a new tab and the tip is gone, like the welcome card after "Embed on your website"
     And on later visits it never comes again, whether it was closed or not (owner decision 2026-11-14)
     And the tip is not shown while a network is loading or failed to load (owner decision 2026-11-14, mockups C4 and C6)
 

@@ -28,8 +28,9 @@ function hintSeenBefore(): boolean {
 /**
  * Whether the embed tip is shown, and a function that closes it. The tip comes on the first visit
  * only (owner decision 2026-11-14): {@link EMBED_HINT_DELAY_MS} after the visitor started exploring
- * (`exploring` turns true: the welcome card is closed), and it stays until it is closed or the page
- * is left. Without storage (private mode, site data off) it comes again on the next visit.
+ * (`exploring` turns true: the welcome card is closed), and it stays until it is closed, its link is
+ * followed, or the page is left. Without storage (private mode, site data off) it comes again on
+ * the next visit.
  */
 export function useEmbedHint(exploring: boolean): [shown: boolean, close: () => void] {
   const [seenBefore] = useState(hintSeenBefore);
@@ -53,7 +54,7 @@ export function useEmbedHint(exploring: boolean): [shown: boolean, close: () => 
 
 /** Props for {@link EmbedHintCard} and {@link EmbedHintStrip}. */
 export interface EmbedHintProps {
-  /** Closes the tip. */
+  /** Closes the tip (its close button, or its link to the example page). */
   onClose: () => void;
 }
 
@@ -87,8 +88,8 @@ const WebsitePicture: React.FC = () => (
 /**
  * Wide screens: a card at the bottom left of the network (the overview map is bottom right) that
  * says the viewer also works on the visitor's own website, with a picture of one and a link to the
- * example page with the embed code. It slides in from below. Left out on short windows, where it
- * would cover the network.
+ * example page with the embed code, which closes the card. It slides in from below. Left out on
+ * short windows, where it would cover the network.
  */
 export const EmbedHintCard: React.FC<EmbedHintProps> = ({ onClose }) => (
   <aside
@@ -109,6 +110,7 @@ export const EmbedHintCard: React.FC<EmbedHintProps> = ({ onClose }) => (
         target="_blank"
         rel="noopener"
         title={LINK_TITLE}
+        onClick={onClose}
         className={`mt-auto self-start flex items-center gap-[7px] h-[30px] px-3 rounded-[3px] text-[13px] font-bold whitespace-nowrap text-[#141414] hover:brightness-110 ${TOUCH_TARGET}`}
         style={{ background: NOP_ORANGE }}
       >
@@ -121,8 +123,8 @@ export const EmbedHintCard: React.FC<EmbedHintProps> = ({ onClose }) => (
 
 /**
  * Narrow screens: a strip docked under the network, the full width of its pane, so it takes room
- * from the network instead of covering nodes. Two short lines, the link and a close button. It
- * grows from below, so the network makes room smoothly.
+ * from the network instead of covering nodes. Two short lines, the link (which closes the strip)
+ * and a close button. It grows from below, so the network makes room smoothly.
  */
 export const EmbedHintStrip: React.FC<EmbedHintProps> = ({ onClose }) => (
   <aside
@@ -140,6 +142,7 @@ export const EmbedHintStrip: React.FC<EmbedHintProps> = ({ onClose }) => (
       target="_blank"
       rel="noopener"
       title={LINK_TITLE}
+      onClick={onClose}
       className={`shrink-0 flex items-center h-10 px-3 rounded-[3px] text-[14px] font-bold whitespace-nowrap text-[#141414] ${TOUCH_TARGET}`}
       style={{ background: NOP_ORANGE }}
     >

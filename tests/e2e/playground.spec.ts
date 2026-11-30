@@ -556,7 +556,7 @@ test.describe('embed tip', () => {
     },
   });
 
-  test('NOP-PG-047: an embed tip on the network points to the embed code until it is closed', async ({ page, context }) => {
+  test('NOP-PG-047: an embed tip on the network points to the embed code until it is closed or followed', async ({ page, context }) => {
     await page.clock.install();
     await page.goto('/?example=start');
     await expect(node(page, 'lift_tube')).toBeVisible();
@@ -590,14 +590,24 @@ test.describe('embed tip', () => {
         expect(box?.width).toBeGreaterThanOrEqual(44);
       }
     }
-    // Same destination as Embed in the Networks pane
+    // Switching networks keeps it
+    await (await networkRow(page, /^VEX Wrangles/)).click();
+    await expect(node(page, 'wrangle_rings')).toBeVisible();
+    await expect(tip).toBeVisible();
+
+    // Same destination as Embed in the Networks pane, and following the link closes the tip
     const [examplePage] = await Promise.all([context.waitForEvent('page'), link.click()]);
     expect(new URL(examplePage.url()).pathname).toMatch(/example-site\.html$/);
     await examplePage.close();
+    await expect(tip).toBeHidden();
+  });
 
-    // Switching networks keeps it; closing it removes it
-    await (await networkRow(page, /^VEX Wrangles/)).click();
-    await expect(node(page, 'wrangle_rings')).toBeVisible();
+  test('NOP-PG-047: the embed tip closes with its close button', async ({ page }) => {
+    await page.clock.install();
+    await page.goto('/?example=start');
+    const tip = page.getByRole('region', { name: 'Network view' }).getByRole('complementary', { name: 'Embed this network' });
+    await expect(node(page, 'lift_tube')).toBeVisible();
+    await page.clock.runFor(10_500);
     await expect(tip).toBeVisible();
     await tip.getByRole('button', { name: 'Hide the embed tip' }).click();
     await expect(tip).toBeHidden();
