@@ -18,7 +18,7 @@ export type HotkeyMode = 'focus' | 'hover' | 'off';
  * own shortcuts keep working everywhere else on the host page.
  */
 export function useViewerHotkeys(
-  rootRef: RefObject<HTMLElement>,
+  rootRef: RefObject<HTMLElement | null>,
   mode: HotkeyMode,
   onKey: (event: KeyboardEvent) => boolean,
 ) {

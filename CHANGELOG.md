@@ -15,8 +15,10 @@ Notable changes to NOP. Versions follow [Semantic Versioning](https://semver.org
 - For contributors: `npm run lint` now enforces the security and style rules of AGENTS.md (no HTML from network files, no portals, `px` instead of `rem`, requests only in reviewed files, workaround comments link an issue) ([decision 0017](docs/decisions/0017-corrections-become-checks.md)).
 - For contributors: the browser tests take their port from `NOP_E2E_PORT` (default 4173), so two checkouts can run `npm run test:e2e` at the same time ([TESTING.md](docs/TESTING.md#browser-tests-side-by-side)).
 - The link preview lockup (icon, name and tagline) is a bit smaller, so the tagline keeps the same distance from the spider web as on the README banner.
+### Changed
 - The playground's embed tip closes when its "Get the embed code" (or "Embed code") link is clicked, like the welcome card after "Embed on your website".
 - Builds use Vite 8 (Rolldown and Oxc instead of Rollup and esbuild) and `@vitejs/plugin-react` 6. The web component shrinks from about 183 KB to about 161 KB gzipped (688 KB to 528 KB unpacked), and its license comments stay in. Contributors need Node.js 20.19 or 22.12 or later.
+- React 19 is supported: the peer range for `react` and `react-dom` is now `^18.2.0 || ^19.0.0`. Development and the web component bundle use React 19, and CI keeps running the unit and component tests on React 18. React 19 makes the web component about 186 KB gzipped (from about 164 KB).
 
 ### Removed
 - Unused NOP logo files: the icon pack in `design/nop-icon/pack/` (rounded, circle, white-web, white and dark variants and PNG sizes), its preview page `design/nop-icon/web.html`, `design/nop-icon/nop-icon.svg`, the unlinked `public/favicon-16x16.png` and `favicon-32x32.png`, and `scripts/build_nop_thicker_variants.py`. `scripts/build_nop_icon_pack.py` now writes only the used files (the cutout master, the website icons, the manifest and the Houdini shelf icon); the shipped icons are unchanged.
