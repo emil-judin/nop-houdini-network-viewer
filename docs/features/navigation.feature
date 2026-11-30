@@ -76,7 +76,7 @@ Feature: Navigate the network
     Given focus is inside the viewer
     When the visitor presses Alt+F, or H or O with Ctrl, Cmd or Alt
     Then the viewer does not frame, fit or show the overview, and the keys are not prevented
-    # Ctrl+F (Cmd+F) and Ctrl+G with focus inside the viewer belong to the node search (NOP-FIND-002)
+    # Ctrl+F (Cmd+F) with focus inside the viewer opens the node search (NOP-FIND-002)
 
   @e2e @mobile @NOP-NAV-010
   Scenario: Two fingers move the network on a scrolling page

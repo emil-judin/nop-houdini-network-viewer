@@ -24,14 +24,13 @@ async function watchKeys(page: Page) {
 const lastKeyPrevented = (page: Page) => page.evaluate(() => (window as unknown as { lastKeyPrevented: boolean }).lastKeyPrevented);
 
 test.describe('Node search', () => {
-  test('NOP-FIND-001: slash opens the search, Enter opens the level of a match inside a subnetwork', async ({ page, isMobile }) => {
+  test('NOP-FIND-007: Enter opens the level of a match inside a subnetwork', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard flow on desktop profiles');
     const viewer = await openAssets(page);
     await viewer.locator('.react-flow__pane').click({ position: { x: 20, y: 20 } });
-    await page.keyboard.press('/');
+    await page.keyboard.press('Control+f');
     await expect(searchField(viewer)).toBeFocused();
     await expect(searchField(viewer)).toHaveValue('');
-    // NOP-FIND-007
     await page.keyboard.type('polybevel');
     await page.keyboard.press('Enter');
     await expect(currentLevel(viewer)).toHaveText('details');
@@ -64,26 +63,41 @@ test.describe('Node search', () => {
     await expect(searchField(viewer)).toBeFocused();
   });
 
-  test('NOP-FIND-008: Ctrl+G, Ctrl+Shift+G, Shift+. and Shift+, step through the matches', async ({ page, isMobile }) => {
+  test('NOP-FIND-008: Enter and Shift+Enter step through the matches', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard flow on desktop profiles');
     const viewer = await openAssets(page);
     await viewer.locator('.react-flow__pane').click({ position: { x: 20, y: 20 } });
-    await page.keyboard.press('/');
+    await page.keyboard.press('Control+f');
     await page.keyboard.type('merge');
     await page.keyboard.press('Enter');
     await expect(currentLevel(viewer)).toHaveText('scene');
-    await page.keyboard.press('Control+g');
+    await page.keyboard.press('Enter');
     await expect(currentLevel(viewer)).toHaveText('props');
     await expect(viewer.getByRole('search').getByRole('status')).toHaveText('2 of 2');
-    await page.keyboard.press('Control+Shift+g');
+    await page.keyboard.press('Shift+Enter');
+    await expect(currentLevel(viewer)).toHaveText('scene');
+  });
+
+  test("NOP-FIND-001: Houdini's other Find Node keys are left to the browser", async ({ page, isMobile }) => {
+    test.skip(isMobile, 'keyboard flow on desktop profiles');
+    const viewer = await openAssets(page);
+    await watchKeys(page);
+    await viewer.locator('.react-flow__pane').click({ position: { x: 20, y: 20 } });
+    await page.keyboard.press('Control+f');
+    await page.keyboard.type('merge');
+    await page.keyboard.press('Enter');
     await expect(currentLevel(viewer)).toHaveText('scene');
     await page.keyboard.press('Escape');
     await expect(viewer.getByRole('search')).toHaveCount(0);
-    await expect(viewer.locator('.react-flow__node[data-id="merge1"]')).toBeFocused();
-    await page.keyboard.press('Shift+Period');
-    await expect(currentLevel(viewer)).toHaveText('props');
-    await page.keyboard.press('Shift+Comma');
-    await expect(currentLevel(viewer)).toHaveText('scene');
+    const merge = viewer.locator('.react-flow__node[data-id="merge1"]');
+    // `/` last: Firefox can open its quick find bar for it
+    for (const key of ['Shift+Period', 'Shift+Comma', 'Control+g', 'Control+Shift+g', '/']) {
+      await merge.focus();
+      await page.keyboard.press(key);
+      expect(await lastKeyPrevented(page), key).toBe(false);
+      await expect(viewer.getByRole('search')).toHaveCount(0);
+      await expect(currentLevel(viewer)).toHaveText('scene');
+    }
   });
 
   test('NOP-FIND-003: on a touch screen the search button and arrow buttons find nodes', async ({ page, hasTouch }) => {

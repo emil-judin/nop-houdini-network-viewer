@@ -35,21 +35,37 @@ const searchField = () => screen.getByRole('textbox', { name: 'Find node by name
 const searchStatus = () => within(screen.getByRole('search', { name: 'Find node' })).getByRole('status');
 const currentLevel = () => pathBar().querySelector('[aria-current="location"]')?.textContent;
 
-/** Opens the search with `/`, types `text` and presses Enter. */
+/** Opens the search with `Ctrl+F`, types `text` and presses Enter. */
 async function searchFor(text: string) {
-  pressKey('Slash', { key: '/' });
+  pressKey('KeyF', { ctrlKey: true });
   await waitFor(() => expect(document.activeElement).toBe(searchField()));
   fireEvent.change(searchField(), { target: { value: text } });
   fireEvent.keyDown(searchField(), { key: 'Enter', code: 'Enter' });
 }
 
 describe('node search', () => {
-  it('NOP-FIND-001: slash opens the search field with focus and is not passed on', async () => {
+  it('NOP-FIND-001: slash, Shift+., Shift+, and Ctrl+G are left to the browser', async () => {
     await renderAssets();
+    expect(pressKey('Slash', { key: '/' })).toBe(true);
     expect(screen.queryByRole('search')).toBeNull();
-    expect(pressKey('Slash', { key: '/' })).toBe(false);
-    await waitFor(() => expect(document.activeElement).toBe(searchField()));
-    expect(searchField().value).toBe('');
+    await searchFor('merge');
+    await waitFor(() => expect(currentLevel()).toBe('scene'));
+    // In the field, only Enter and Shift+Enter step
+    for (const init of [{ ctrlKey: true }, { ctrlKey: true, shiftKey: true }]) {
+      expect(fireEvent.keyDown(searchField(), { key: 'g', code: 'KeyG', ...init })).toBe(true);
+    }
+    expect(searchStatus().textContent).toBe('1 of 2');
+    // With the field closed, none of Houdini's other Find Node keys steps or opens the search
+    fireEvent.keyDown(searchField(), { key: 'Escape', code: 'Escape' });
+    await waitFor(() => expect(document.activeElement).toBe(nodeElement('merge1')));
+    const node = nodeElement('merge1') as HTMLElement;
+    expect(pressKey('Period', { key: '>', shiftKey: true }, node)).toBe(true);
+    expect(pressKey('Comma', { key: '<', shiftKey: true }, node)).toBe(true);
+    expect(pressKey('KeyG', { ctrlKey: true }, node)).toBe(true);
+    expect(pressKey('KeyG', { ctrlKey: true, shiftKey: true }, node)).toBe(true);
+    expect(pressKey('Slash', { key: '/' }, node)).toBe(true);
+    expect(screen.queryByRole('search')).toBeNull();
+    expect(currentLevel()).toBe('scene');
   });
 
   it('NOP-FIND-002: Ctrl+F and Cmd+F open the search only while the viewer has focus', async () => {
@@ -61,6 +77,7 @@ describe('node search', () => {
     fireEvent.keyDown(searchField(), { key: 'Escape', code: 'Escape' });
     expect(pressKey('KeyF', { metaKey: true })).toBe(false);
     await screen.findByRole('search');
+    expect(searchField().value).toBe('');
   });
 
   it('NOP-FIND-002: with hotkeys "hover", Ctrl+F over the viewer stays with the browser', async () => {
@@ -68,9 +85,6 @@ describe('node search', () => {
     fireEvent.pointerEnter(viewerRoot());
     expect(pressKey('KeyF', { ctrlKey: true }, document.body)).toBe(true);
     expect(screen.queryByRole('search')).toBeNull();
-    // A single key still works over the viewer in this mode
-    expect(pressKey('Slash', { key: '/' }, document.body)).toBe(false);
-    await screen.findByRole('search');
   });
 
   it('NOP-FIND-003: the Find node button opens and closes the search', async () => {
@@ -92,7 +106,7 @@ describe('node search', () => {
     await waitFor(() => expect(document.activeElement).toBe(nodeElement('wall_curve')));
     expect(screen.getByRole('complementary', { name: 'Parameters of wall_curve' })).toBeTruthy();
     // Opening again shows the last search, selected for typing over
-    pressKey('Slash', { key: '/' });
+    pressKey('KeyF', { ctrlKey: true });
     await waitFor(() => expect(document.activeElement).toBe(searchField()));
     expect(searchField().value).toBe('wall');
     expect([searchField().selectionStart, searchField().selectionEnd]).toEqual([0, 4]);
@@ -100,7 +114,6 @@ describe('node search', () => {
 
   it('NOP-FIND-005: with hotkeys "off" only the button opens the search', async () => {
     await renderAssets({ hotkeys: 'off' });
-    expect(pressKey('Slash', { key: '/' })).toBe(true);
     expect(pressKey('KeyF', { ctrlKey: true })).toBe(true);
     expect(screen.queryByRole('search')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Find node' }));
@@ -129,46 +142,32 @@ describe('node search', () => {
     await waitForNode('ground');
   });
 
-  it('NOP-FIND-008: Enter, Ctrl+G, the buttons, Shift+. and Shift+, step through the matches and wrap', async () => {
+  it('NOP-FIND-008: Enter, Shift+Enter and the buttons step through the matches and wrap', async () => {
     await renderAssets();
     await searchFor('merge');
     // `scene/merge1` first, then `scene/props/merge1`
     await waitFor(() => expect(currentLevel()).toBe('scene'));
     expect(searchStatus().textContent).toBe('1 of 2');
-    fireEvent.keyDown(searchField(), { key: 'g', code: 'KeyG', ctrlKey: true });
+    fireEvent.keyDown(searchField(), { key: 'Enter', code: 'Enter' });
     await waitFor(() => expect(currentLevel()).toBe('props'));
     expect(searchStatus().textContent).toBe('2 of 2');
     fireEvent.keyDown(searchField(), { key: 'Enter', code: 'Enter' });
     await waitFor(() => expect(currentLevel()).toBe('scene'));
     fireEvent.keyDown(searchField(), { key: 'Enter', code: 'Enter', shiftKey: true });
     await waitFor(() => expect(currentLevel()).toBe('props'));
-    fireEvent.keyDown(searchField(), { key: 'G', code: 'KeyG', ctrlKey: true, shiftKey: true });
-    await waitFor(() => expect(currentLevel()).toBe('scene'));
     fireEvent.click(screen.getByRole('button', { name: 'Next match' }));
-    await waitFor(() => expect(currentLevel()).toBe('props'));
+    await waitFor(() => expect(currentLevel()).toBe('scene'));
     fireEvent.click(screen.getByRole('button', { name: 'Previous match' }));
-    await waitFor(() => expect(currentLevel()).toBe('scene'));
-
-    // With the field closed, Houdini's Shift+. and Shift+, keep stepping
-    fireEvent.keyDown(searchField(), { key: 'Escape', code: 'Escape' });
-    await waitFor(() => expect(document.activeElement).toBe(nodeElement('merge1')));
-    expect(pressKey('Period', { key: '>', shiftKey: true }, nodeElement('merge1') as HTMLElement)).toBe(false);
     await waitFor(() => expect(currentLevel()).toBe('props'));
-    await waitFor(() => expect(document.activeElement).toBe(nodeElement('merge1')));
-    expect(pressKey('Comma', { key: '<', shiftKey: true }, nodeElement('merge1') as HTMLElement)).toBe(false);
-    await waitFor(() => expect(currentLevel()).toBe('scene'));
     await screen.findByRole('complementary', { name: 'Parameters of merge1' });
   });
 
-  it('NOP-FIND-009: nothing found disables the buttons and leaves Ctrl+G to the browser', async () => {
+  it('NOP-FIND-009: nothing found disables the buttons', async () => {
     await renderAssets();
     await searchFor('nothing');
     expect(searchStatus().textContent).toBe('No matches');
     expect((screen.getByRole('button', { name: 'Next match' }) as HTMLButtonElement).disabled).toBe(true);
     expect((screen.getByRole('button', { name: 'Previous match' }) as HTMLButtonElement).disabled).toBe(true);
-    fireEvent.keyDown(searchField(), { key: 'Escape', code: 'Escape' });
-    expect(pressKey('KeyG', { ctrlKey: true })).toBe(true);
-    expect(pressKey('Period', { key: '>', shiftKey: true })).toBe(true);
   });
 
   it('NOP-FIND-013: the field is a labelled search landmark described by its status line', async () => {

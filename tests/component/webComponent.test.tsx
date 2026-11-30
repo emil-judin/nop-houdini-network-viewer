@@ -29,7 +29,7 @@ describe('<houdini-network>', () => {
     expect(document.head.querySelectorAll('style[data-houdini-network-fonts]')).toHaveLength(1);
   });
 
-  it('NOP-FIND-001: typing in the search field inside the Shadow DOM never triggers the hotkeys', async () => {
+  it('NOP-FIND-013: typing in the search field inside the Shadow DOM never triggers the hotkeys', async () => {
     const element = await act(async () =>
       addElement(`<houdini-network style="height: 400px"><script type="application/json">${network}</script></houdini-network>`),
     );
@@ -37,7 +37,7 @@ describe('<houdini-network>', () => {
     const root = element.shadowRoot as ShadowRoot;
     await act(async () => {
       root.querySelector<HTMLElement>('.nop-root .\\@container')?.focus();
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: '/', code: 'Slash', bubbles: true }));
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', code: 'KeyF', ctrlKey: true, bubbles: true }));
     });
     const field = await waitFor(() => {
       const input = root.querySelector<HTMLInputElement>('input[aria-label="Find node by name or type"]');

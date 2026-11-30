@@ -1,8 +1,8 @@
 Feature: Find a node
   Visitors find operator nodes by name or operator type, like Find Node in Houdini's Network
-  Editor (`/`, Find Next Match `Ctrl+G` or `Shift+.`, Find Previous Match `Ctrl+Shift+G` or
-  `Shift+,`). The search covers the whole exported network, subnetworks included, and only reads:
-  it selects and frames nodes, it never changes them.
+  Editor. `Ctrl+F` (while the viewer has focus) or the search button opens the search; Houdini's
+  other Find Node keys are not used. The search covers the whole exported network, subnetworks
+  included, and only reads: it selects and frames nodes, it never changes them.
 
   Background:
     Given the viewer shows the "assets" example (subnetwork "scene" holds "props", which holds "details")
@@ -10,17 +10,18 @@ Feature: Find a node
   # Opening and closing
 
   @e2e @component @NOP-FIND-001
-  Scenario: Slash opens the search field
-    Given focus is inside the viewer
-    When the visitor presses "/"
-    Then the "Find node" search field opens at the top of the canvas with keyboard focus
-    And the "/" key is not typed into the field or passed to the browser
+  Scenario: Houdini's other Find Node keys are left to the browser
+    Given the visitor searched "merge" and focus is inside the viewer
+    When the visitor presses "/", Shift+., Shift+, Ctrl+G or Ctrl+Shift+G, with the search field open or closed
+    Then the search does not open and the shown match does not change
+    And the keys are not prevented, so the browser and the page get them
 
   @e2e @component @NOP-FIND-002
   Scenario: Ctrl+F opens the search only while the viewer has focus
     Given focus is inside the viewer
     When the visitor presses Ctrl+F (Cmd+F on a Mac)
-    Then the search field opens and the browser's own find is not opened
+    Then the "Find node" search field opens at the top of the canvas with keyboard focus
+    And the browser's own find is not opened
     Given focus is on the host page, also with hotkeys "hover" and the pointer over the viewer
     When the visitor presses Ctrl+F
     Then the viewer does not react and the key is left to the browser
@@ -45,7 +46,7 @@ Feature: Find a node
   @component @NOP-FIND-005
   Scenario: With hotkeys "off" only the button opens the search
     Given the viewer is rendered with hotkeys "off"
-    When the visitor presses "/" or Ctrl+F inside the viewer
+    When the visitor presses Ctrl+F inside the viewer
     Then the search does not open
     And the "Find node" button still opens it
 
@@ -74,18 +75,15 @@ Feature: Find a node
     Then <result>
 
     Examples:
-      | key                                       | result                                          |
-      | Enter, Ctrl+G or the "Next match" button  | the next match is shown, the last wraps to the first |
-      | Shift+Enter, Ctrl+Shift+G or "Previous match" | the previous match is shown, the first wraps to the last |
-      | Shift+. with the field closed             | the next match is shown                         |
-      | Shift+, with the field closed             | the previous match is shown                     |
+      | key                                        | result                                                   |
+      | Enter or the "Next match" button           | the next match is shown, the last wraps to the first     |
+      | Shift+Enter or the "Previous match" button | the previous match is shown, the first wraps to the last |
 
   @component @NOP-FIND-009
   Scenario: Nothing found
     When the visitor searches "nothing"
     Then the line under the field says "No matches" (a polite live region for screen readers)
     And the previous and next buttons are disabled
-    And Ctrl+G and Shift+. are left to the browser and the page
 
   @unit @NOP-FIND-010
   Scenario: Names and operator types match in every level
@@ -108,3 +106,4 @@ Feature: Find a node
     Given the search field is open with a match shown
     Then there are no serious axe violations
     And the field is a labelled search landmark whose status line describes it
+    And typing in the field of a `<houdini-network>` element never triggers the viewer's hotkeys

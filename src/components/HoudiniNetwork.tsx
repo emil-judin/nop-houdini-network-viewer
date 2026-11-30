@@ -123,10 +123,10 @@ export interface HoudiniNetworkProps {
    */
   wireStyle?: HoudiniWireStyle;
   /**
-   * When the Houdini hotkeys (H, F, I, U, O, Shift+S, and `/` for the node search) react: `"focus"`
-   * only while focus is inside the viewer (after clicking or tabbing into it), `"hover"` also while
-   * the pointer is over it, `"off"` never. Defaults to `"focus"`, so single keys never act on a page
-   * the visitor is typing on. `Ctrl+F` and `Ctrl+G` work only while focus is inside the viewer.
+   * When the Houdini hotkeys (H, F, I, U, O, Shift+S) react: `"focus"` only while focus is inside the
+   * viewer (after clicking or tabbing into it), `"hover"` also while the pointer is over it, `"off"`
+   * never. Defaults to `"focus"`, so single keys never act on a page the visitor is typing on.
+   * `Ctrl+F` (node search) works only while focus is inside the viewer.
    */
   hotkeys?: HotkeyMode;
   /** Optional callback fired when the selected operator node changes (`null` when nothing is selected). */
@@ -407,26 +407,16 @@ const HoudiniNetworkInnerCanvas: React.FC<InnerCanvasProps> = ({
 
   // Houdini Network Editor hotkeys: Shift+S toggles the wire style, H fits the whole network,
   // F frames the selected node, I dives into the selected subnetwork, U goes up a level and O
-  // shows or hides the overview. Find Node: `/` (and `Ctrl+F` while the viewer has focus) opens the
-  // node search, `Ctrl+G` or `Shift+.` shows the next match, `Ctrl+Shift+G` or `Shift+,` the previous
-  // one. When they react is set by the `hotkeys` prop.
+  // shows or hides the overview. `Ctrl+F` (only while the viewer has focus) opens the node search.
+  // When they react is set by the `hotkeys` prop.
   const hotkeyHandlers = useViewerHotkeys(rootRef, hotkeys, (event) => {
     if (event.ctrlKey || event.metaKey) {
       if (event.code === 'KeyF' && !event.shiftKey) {
         openSearch();
         return true;
       }
-      // With nothing to step through, the browser keeps its own Ctrl+G
-      if (event.code === 'KeyG') return event.shiftKey ? search.previous() : search.next();
       return false;
     }
-    // By character, not key position: `/` is Shift+7 on some keyboard layouts
-    if (event.key === '/') {
-      openSearch();
-      return true;
-    }
-    if (event.shiftKey && event.code === 'Period') return search.next();
-    if (event.shiftKey && event.code === 'Comma') return search.previous();
     if (event.code === 'KeyS' && event.shiftKey) {
       setWireStyle((style) => (style === 'rounded' ? 'default' : 'rounded'));
       return true;
@@ -903,7 +893,7 @@ const HoudiniNetworkInnerCanvas: React.FC<InnerCanvasProps> = ({
  *
  * Visitors can pan, zoom, select nodes to read their parameters, and dive into exported
  * subnetworks (double-click or double-tap, `I` to enter and `U` to go up), and find nodes by name or
- * type (`/` or the search button, like Houdini's Find Node), but never edit the network.
+ * type (`Ctrl+F` or the search button, like Houdini's Find Node), but never edit the network.
  * Keyboard users reach each node with Tab and open its parameters with Enter.
  */
 export const HoudiniNetwork: React.FC<HoudiniNetworkProps> = (props) => {

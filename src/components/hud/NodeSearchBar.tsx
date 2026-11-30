@@ -10,7 +10,7 @@ import { TOUCH_TARGET } from './touchTarget';
 export interface NodeSearchBarProps {
   /** Search state from `useNodeSearch`. */
   search: NodeSearch;
-  /** Changes each time the field should take focus and select its text (opening, `/` or `Ctrl+F` again). */
+  /** Changes each time the field should take focus and select its text (opening, or `Ctrl+F` again). */
   focusRequest: number;
   /** Closes the search; `returnFocus` is `true` when keyboard focus was in it. */
   onClose: (returnFocus: boolean) => void;
@@ -31,8 +31,8 @@ function statusText(search: NodeSearch): string {
 /**
  * Houdini's Find Node as a small floating field over the top of the canvas: it finds operator
  * nodes by name or operator type (with `*` and `?` wildcards) in the whole exported network,
- * subnetworks included. Enter shows the next match, Shift+Enter the previous one (also `Ctrl+G` and
- * `Ctrl+Shift+G`, or the arrow buttons on touch screens), Escape closes it. The field only reads:
+ * subnetworks included. Enter shows the next match, Shift+Enter the previous one (or the arrow
+ * buttons), Escape closes it. The field only reads:
  * finding a node never changes the network.
  *
  * Renders inside the viewer (no portal), so it keeps the scoped `.nop-root` styles.
@@ -50,10 +50,6 @@ export const NodeSearchBar: React.FC<NodeSearchBarProps> = ({ search, focusReque
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     const withCommand = event.ctrlKey || event.metaKey;
     if (event.key === 'Enter' && !withCommand && !event.altKey) {
-      event.preventDefault();
-      if (event.shiftKey) search.previous();
-      else search.next();
-    } else if (withCommand && !event.altKey && event.code === 'KeyG') {
       event.preventDefault();
       if (event.shiftKey) search.previous();
       else search.next();
@@ -101,7 +97,7 @@ export const NodeSearchBar: React.FC<NodeSearchBarProps> = ({ search, focusReque
           type="button"
           onClick={search.previous}
           disabled={!hasMatches}
-          title="Find previous match (Ctrl+Shift+G)"
+          title="Find previous match (Shift+Enter)"
           aria-label="Previous match"
           className={BUTTON_CLASS}
         >
@@ -111,7 +107,7 @@ export const NodeSearchBar: React.FC<NodeSearchBarProps> = ({ search, focusReque
           type="button"
           onClick={search.next}
           disabled={!hasMatches}
-          title="Find next match (Ctrl+G)"
+          title="Find next match (Enter)"
           aria-label="Next match"
           className={BUTTON_CLASS}
         >

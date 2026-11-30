@@ -6,7 +6,7 @@ Notable changes to NOP. Versions follow [Semantic Versioning](https://semver.org
 
 ### Added
 - The Parameter Inspector shows multiparms like Houdini's Parameter Pane: the count row ("Number of Attributes: 3"), read-only, then each entry in its own numbered block. Parameters that a hide-when rule hides inside one entry (for example Attribute Create's "Value" of a string attribute) are left out of that entry only (schema 1.6.0, `multiparmIndex`). Re-export to get the blocks; older exports show the count and their entries in one block.
-- Find a node by name or operator type, like Houdini's Find Node: `/` (or `Ctrl+F` while the viewer has focus) or the new search button opens a search field, `Enter` selects and frames the first match and opens its subnetwork when it is inside one, `Ctrl+G` and `Ctrl+Shift+G` (or `Shift+.` and `Shift+,`) step through the matches. `*` and `?` work as wildcards; on touch screens the arrow buttons step.
+- Find a node by name or operator type, like Houdini's Find Node: `Ctrl+F` (while the viewer has focus) or the new search button opens a search field, `Enter` selects and frames the first match and opens its subnetwork when it is inside one, `Enter` and `Shift+Enter` or the arrow buttons step through the matches. `*` and `?` work as wildcards.
 
 ### Changed
 - The exporter is now checked with Houdini 20.5.613 and 21.0.671 as well as 22.0.466: `npm run test:exporter:houdini` passes on all three, with no exporter changes needed.

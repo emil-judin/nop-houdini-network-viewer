@@ -57,7 +57,7 @@ export interface ViewerToolbarProps {
   onToggleFullscreen?: () => void;
   /** Whether the node search field is open. */
   searchOpen?: boolean;
-  /** Opens or closes the node search (also `/`); without it there is no search button. */
+  /** Opens or closes the node search (also `Ctrl+F`); without it there is no search button. */
   onToggleSearch?: () => void;
 }
 

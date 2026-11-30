@@ -7,7 +7,7 @@ import type { HoudiniNetworkGraph } from '../../schema/types';
  * search text, its matches in the whole document and which match is shown.
  *
  * `onShow` is called with the match to show each time the visitor steps to one. The search text
- * and its position stay when the field closes, so Find Next Match keeps working, like in Houdini.
+ * and its position stay when the field closes, so opening it again goes on from the same match.
  */
 export function useNodeSearch(root: HoudiniNetworkGraph, onShow: (match: NodeSearchMatch) => void) {
   const [isOpen, setOpen] = useState(false);
