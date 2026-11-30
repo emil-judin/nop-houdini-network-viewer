@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { CROSS_ORIGIN, ORIGIN } from './origins';
 
 /** Collects console errors and Content-Security-Policy violations of a page. */
 function watchErrors(page: Page): string[] {
@@ -527,7 +528,7 @@ test.describe('playground', () => {
     const yours = examplePage.getByRole('region', { name: 'Embed a network on your website' });
     await expect(yours.locator('.react-flow__node[data-id="lift_tube"]')).toBeVisible();
     const fileUrl = await yours.getByRole('textbox', { name: /Network file address/ }).inputValue();
-    expect(fileUrl).toMatch(/^http:\/\/localhost:4173\/examples\/start_here-network\.json$/);
+    expect(fileUrl).toBe(`${ORIGIN}/examples/start_here-network.json`);
     expect((await request.get(fileUrl)).ok()).toBe(true);
     // The preview follows the options and the code says the same
     await yours.getByRole('combobox', { name: 'Label size' }).selectOption('large');
@@ -552,7 +553,7 @@ test.describe('embed tip', () => {
   test.use({
     storageState: {
       cookies: [],
-      origins: [{ origin: 'http://localhost:4173', localStorage: [{ name: 'nop-playground-welcome-seen', value: '1' }] }],
+      origins: [{ origin: ORIGIN, localStorage: [{ name: 'nop-playground-welcome-seen', value: '1' }] }],
     },
   });
 
@@ -900,8 +901,8 @@ test.describe('embed page', () => {
   test('NOP-EMB-033 and S-04: a network from another site is labelled with its host', async ({ page }) => {
     // The playground's Content-Security-Policy only allows https downloads from other sites, so this
     // plain-http test server is refused, but the caption still names where the file was meant to come from
-    await page.goto('/?embed=true&src=http://localhost:4174/fixtures/examples/start_here-network.json');
-    await expect(page.getByText('Network from localhost:4174, shown with the NOP viewer')).toBeVisible();
+    await page.goto(`/?embed=true&src=${CROSS_ORIGIN}/fixtures/examples/start_here-network.json`);
+    await expect(page.getByText(`Network from ${new URL(CROSS_ORIGIN).host}, shown with the NOP viewer`)).toBeVisible();
     await expect(page.getByRole('alert')).toContainText('Could not download');
   });
 

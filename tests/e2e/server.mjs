@@ -8,6 +8,9 @@
  *
  * The same files are also served on port 4174, a second origin, for cross-site cases (CORS is
  * allowed there, like on a GitHub Gist raw link). Build first: `npm run build && npm run build:lib`.
+ *
+ * `NOP_E2E_PORT` moves both: the main origin to that port, the second origin to the next one, so two
+ * checkouts can run the browser tests side by side. `tests/e2e/origins.ts` reads the same variable.
  */
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -66,5 +69,9 @@ function serve(port, { cors }) {
   }).listen(port, () => console.log(`NOP test server on http://localhost:${port}/`));
 }
 
-serve(4173, { cors: false });
-serve(4174, { cors: true });
+const port = Number(process.env.NOP_E2E_PORT || 4173);
+if (!Number.isInteger(port) || port < 1024 || port > 65534) {
+  throw new Error(`NOP_E2E_PORT must be a whole number from 1024 to 65534, not "${process.env.NOP_E2E_PORT}"`);
+}
+serve(port, { cors: false });
+serve(port + 1, { cors: true });

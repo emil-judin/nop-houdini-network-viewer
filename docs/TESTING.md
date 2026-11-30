@@ -20,6 +20,16 @@ NOP's tests follow the Gherkin feature list in [features/](./features/). Test na
 - `fixtures/edge-cases/`: small hand-written files for one behavior each (malformed items, schema 2.0.0, prototype-key names, a minimized box, out-of-order merge wires, a sticky note without background, items of different kinds sharing a name, three SideFX Labs tools for the on-demand Labs icons in `labs-tools.json`, a long node name at the right edge of the network for Fit in `long-names.json`).
 - `exporter/tests/sample_network.py`: builders for fake networks, and one sample network with every item kind and a private path in every text field. `python exporter/tests/sample_network.py` prints its export; the Vitest tests read it through `tests/unit/exporterSample.ts` (set `PYTHON` if the interpreter is not `python`).
 
+## Browser tests side by side
+
+The browser tests serve the builds of their own checkout on port 4173, and the same files on 4174 as a second origin for cross-site cases (`tests/e2e/server.mjs`). Outside CI, Playwright reuses a server that already listens on that port, so a second checkout (for example a git worktree) running `npm run test:e2e` at the same time would test the first checkout's build, or fail when that server stops. Give each checkout its own port with `NOP_E2E_PORT`; the second origin is the next port, so keep the ports at least two apart:
+
+```powershell
+$env:NOP_E2E_PORT = 4273; npm.cmd run test:e2e
+```
+
+`tests/e2e/origins.ts` reads the variable for the Playwright config and the specs; `server.mjs` reads it too.
+
 ## Exporter tests in Houdini
 
 `npm run test:exporter:houdini` (`scripts/run_houdini_exporter_tests.mjs`) finds hython (`HYTHON`, else the newest Houdini in its default folder), runs `exporter/tests/houdini_session.py` in it and then checks every export against the JSON Schema and the viewer's normalizer (`tests/unit/houdiniExportContract.test.ts`, skipped in a plain `npm test`). In real Houdini it builds a network with every item kind, a renamed and an unrenamed Transform, a wrangle, ROP Geometry Output, a subnetwork, a selection and a locked and an unlocked user asset, scrubs private paths, and exports every SOP type in full mode without an unreadable parameter. To test another installed version, set `HYTHON` to its `bin/hython` (checked with Houdini 20.5.613, 21.0.671 and 22.0.466). It needs a local Houdini and its license and takes a few minutes. Run it before committing an exporter change. It is not in CI: GitHub's runners have no Houdini, and a licensed install there needs SideFX credentials and license terms that allow automated use.

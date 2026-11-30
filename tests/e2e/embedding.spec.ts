@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CROSS_ORIGIN } from './origins';
 import { LABEL_SIZE_STYLES } from '../../src/components/nodes/labelSizeStyles';
 
 const node = (page: Page, scope: string, name: string) => page.locator(`${scope} .react-flow__node[data-id="${name}"]`);
@@ -89,7 +90,7 @@ test.describe('the ?embed=true page', () => {
   });
 
   test('NOP-EMB-034: a known demo wins over src', async ({ page }) => {
-    await page.goto('/?embed=true&demo=start&src=http://localhost:4174/fixtures/examples/vex_wrangles-network.json');
+    await page.goto(`/?embed=true&demo=start&src=${CROSS_ORIGIN}/fixtures/examples/vex_wrangles-network.json`);
     await expect(page.locator('.react-flow__node[data-id="lift_tube"]')).toBeVisible();
     await expect(page.locator('.react-flow__node[data-id="wrangle_rings"]')).toHaveCount(0);
     await expect(page.getByText(/Network from /)).toHaveCount(0);

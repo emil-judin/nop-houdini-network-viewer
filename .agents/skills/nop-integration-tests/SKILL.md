@@ -76,7 +76,7 @@ Stop and wait for permission to continue.
    - Double only what is outside NOP or missing in the test environment, and check what exists first:
      - jsdom gaps (`ResizeObserver`, `DOMMatrixReadOnly`, element sizes): already in `tests/setup.ts`.
      - Network: `vi.stubGlobal('fetch', ...)` as in `tests/unit/embed.test.ts`, or a real file served by
-       `tests/e2e/server.mjs` (two origins, 4173 and 4174) in the browser layer.
+       `tests/e2e/server.mjs` (two origins, 4173 and 4174, or `NOP_E2E_PORT` and the next port) in the browser layer.
      - Clipboard, Fullscreen API, `matchMedia`, `html-to-image`: stub at the browser API boundary only.
      - Houdini: `exporter/tests/fake_hou.py`, extended only with what the exporter actually calls.
    - Prefer real data: `fixtures/examples/*-network.json` (real Houdini 22 exports),
