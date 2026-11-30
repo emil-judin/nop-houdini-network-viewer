@@ -12,7 +12,7 @@ The viewer draws JSON files that come from anywhere: a URL on someone's site, a 
 - Every file goes through `normalizeNetworkDocument` (`src/schema/normalize.ts`) before it is drawn. It checks each item, repairs or drops broken ones, and rejects newer major schema versions with a readable message.
 - File-provided maps (icons, custom shapes) are read with `Object.hasOwn`.
 - No `innerHTML`, `dangerouslySetInnerHTML` or `eval` for file content. Custom SVG icons are only shown through `<img>` data URIs, where scripts cannot run.
-- Downloads go through `fetchNetworkJson`: no credentials sent to other sites, a 100 MB size limit and a 30 second time limit.
+- Downloads go through `fetchNetworkJson`: no credentials sent to other sites, a 10 MB size limit and a 30 second time limit.
 - The hosted playground never uploads a visitor's file anywhere.
 
 ## Consequences

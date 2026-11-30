@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MAX_NETWORK_BYTES, normalizeNetworkDocument, type HoudiniNetworkDocument } from '../api';
 
-/** Readable size of the limit, such as `100 MB`. */
+/** Readable size of the limit, such as `10 MB`. */
 const LIMIT_TEXT = `${Math.round(MAX_NETWORK_BYTES / (1024 * 1024))} MB`;
 
 /**

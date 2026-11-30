@@ -11,7 +11,7 @@ export { HoudiniNetwork, type HoudiniNetworkProps } from './components/HoudiniNe
 export { RemoteHoudiniNetwork, type RemoteHoudiniNetworkProps } from './embed/RemoteHoudiniNetwork';
 export { parseEmbedOptions, type EmbedViewerOptions } from './embed/embedAttributes';
 /**
- * Largest network file the viewer reads, in bytes (100 MB). Check it before reading a file a
+ * Largest network file the viewer reads, in bytes (10 MB). Check it before reading a file a
  * visitor opens, so a huge file is never loaded into memory.
  */
 export { MAX_NETWORK_BYTES } from './embed/fetchNetwork';

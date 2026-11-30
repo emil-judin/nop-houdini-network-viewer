@@ -19,6 +19,7 @@ Notable changes to NOP. Versions follow [Semantic Versioning](https://semver.org
 - The playground's embed tip closes when its "Get the embed code" (or "Embed code") link is clicked, like the welcome card after "Embed on your website".
 - Builds use Vite 8 (Rolldown and Oxc instead of Rollup and esbuild) and `@vitejs/plugin-react` 6. The web component shrinks from about 183 KB to about 161 KB gzipped (688 KB to 528 KB unpacked), and its license comments stay in. Contributors need Node.js 20.19 or 22.12 or later.
 - React 19 is supported: the peer range for `react` and `react-dom` is now `^18.2.0 || ^19.0.0`. Development and the web component bundle use React 19, and CI keeps running the unit and component tests on React 18. React 19 makes the web component about 186 KB gzipped (from about 164 KB).
+- The largest network file the viewer reads is 10 MB instead of 100 MB (`MAX_NETWORK_BYTES`). The example networks take about 2 KB per node, so 10 MB still holds thousands of nodes, and a larger file is refused before it can freeze the tab.
 - The playground uses only the public API ([decision 0010](docs/decisions/0010-one-repository-public-api.md)): it loads the SideFX Labs icons on demand like an embed, instead of bundling them up front.
 
 ### Removed

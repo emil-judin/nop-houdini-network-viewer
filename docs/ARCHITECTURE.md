@@ -55,7 +55,7 @@ React Flow IDs: operator nodes use their Houdini name; boxes, stickies, dots, su
 3. **Iframe Embed Mode (`?embed=true`):**
    `src/playground/EmbedView.tsx` renders only the viewer, loading `src=<url>` (or `demo=<example key>`, see `examples.ts`) with the same option names as the web component. A file from another site gets a small "Network from <host>" caption, so a link cannot pass off foreign content as the NOP site's. `main.tsx` lazy-loads either the embed view or the playground, so an embed never downloads the demo networks. Used on platforms like ArtStation and Notion where script tags are not allowed.
 
-Remote files go through `src/embed/fetchNetwork.ts`: no credentials to other sites, at most 100 MB and 30 seconds, and readable errors (wrong path, CORS, HTML page instead of JSON). The hosted playground also sends a Content-Security-Policy meta tag (`vite.config.ts`).
+Remote files go through `src/embed/fetchNetwork.ts`: no credentials to other sites, at most 10 MB and 30 seconds, and readable errors (wrong path, CORS, HTML page instead of JSON). The hosted playground also sends a Content-Security-Policy meta tag (`vite.config.ts`).
 
 ---
 
