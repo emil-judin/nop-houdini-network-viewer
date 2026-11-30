@@ -47,7 +47,7 @@ npm run lint           # ESLint
 npm run build:lib && npm run build
 ```
 
-CI runs the same checks on every pull request. An automated test suite (unit, component, exporter and browser tests) is in preparation and will be published later.
+CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs these checks and the test suite (unit, component, exporter and browser tests, see [docs/TESTING.md](./docs/TESTING.md)) once for every push to a pull request and for every merge into `main`. Pushing a branch without a pull request starts no run; open a draft pull request, or start the workflow by hand under Actions > CI > Run workflow.
 
 ## Pull requests
 
