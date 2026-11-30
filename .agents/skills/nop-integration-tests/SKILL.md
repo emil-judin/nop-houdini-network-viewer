@@ -159,7 +159,8 @@ Run from the repository root (Windows PowerShell: `npm.cmd`, separate commands w
 4. On failure
    - Read the output (for Playwright, the trace kept on failure).
    - Fix the test when the test is wrong. When the test exposes a real bug, say so, fix the production
-     code only in line with the feature file, and list the change for `CHANGELOG.md`.
+     code only in line with the feature file, and add the change to the branch's changelog fragment
+     (`changes/<issue>-<topic>.md`, see `changes/README.md`).
    - Run check, lint and the tests again. Repeat until everything passes.
 5. Finish with the `nop-verify` skill (definition of done) and update `docs/TESTING.md` if the coverage
    table changed. Commit the tests together with the change they cover, and only when the owner asks for a commit.

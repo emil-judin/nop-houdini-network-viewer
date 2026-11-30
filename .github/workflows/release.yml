@@ -37,7 +37,7 @@ jobs:
         run: |
           section="$(awk -v v="$VERSION" 'f && /^## /{exit} f{print} index($0, "## " v " ")==1 || $0=="## " v {f=1}' CHANGELOG.md)"
           if [ -z "$(printf '%s' "$section" | tr -d '[:space:]')" ]; then
-            echo "::error::CHANGELOG.md has no section '## $VERSION'. Move the Unreleased entries under it, then tag again."
+            echo "::error::CHANGELOG.md has no section '## $VERSION'. Write the fragments in changes/ into it (npm run changelog -- --release $VERSION), then tag again."
             exit 1
           fi
           {

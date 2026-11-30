@@ -52,7 +52,7 @@ CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs these checks 
 ## Pull requests
 
 - One topic per pull request, with a short description of what and why.
-- Add user-visible changes to the "Unreleased" section of [CHANGELOG.md](./CHANGELOG.md), one line each.
+- Add user-visible changes as one file, `changes/<issue>-<topic>.md`, instead of editing [CHANGELOG.md](./CHANGELOG.md): see [changes/README.md](./changes/README.md). The release writes them into the changelog, so pull requests do not conflict there.
 - Security problems go through [SECURITY.md](./SECURITY.md), not pull requests.
 
 By contributing you agree that your work is released under the [MIT License](./LICENSE).

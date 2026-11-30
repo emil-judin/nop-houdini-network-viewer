@@ -40,7 +40,7 @@ Every change must strictly follow our **6 Core Pillars**:
 
 ### Definition of Done
 
-A task is finished only when `check`, `lint`, `build` and `build:lib` pass, the test suite passes (`test`, `test:exporter`, and `test:e2e` for anything a visitor can see or touch), no new en or em dashes were added, and [docs/ROADMAP.md](./docs/ROADMAP.md) and the CHANGELOG are up to date. The `nop-verify` skill has the full list. Report failures with their output instead of skipping a step.
+A task is finished only when `check`, `lint`, `build` and `build:lib` pass, the test suite passes (`test`, `test:exporter`, and `test:e2e` for anything a visitor can see or touch), no new en or em dashes were added, a user-visible change has its changelog fragment in [changes/](./changes/README.md) (`changes/<issue>-<topic>.md`, never an edit of CHANGELOG.md), and [docs/ROADMAP.md](./docs/ROADMAP.md) is updated when the change moves the direction or the current state ([decision 0018](./docs/decisions/0018-changelog-fragments.md)). The `nop-verify` skill has the full list. Report failures with their output instead of skipping a step.
 
 **Before committing an exporter change** (anything in `exporter/` outside `exporter/tests/`), run `npm.cmd run test:exporter:houdini` locally as well and report its result. The fake `hou` cannot show how real Houdini behaves. If the machine has no Houdini, say so instead of committing as if it had passed.
 
@@ -111,9 +111,9 @@ Open work lives in [GitHub issues](https://github.com/emil-judin/nop-houdini-net
 ## 6. Continuity & On-Demand Skills
 
 - **Corrections become checks:** when the same mistake is corrected twice, propose a lint rule, a type or a test instead of another line here. Comments that describe a workaround link the issue that tracks its fix (`#123`); the lint fails otherwise.
-- **Before starting work:** Find or propose the issue and branch as in section 5. Read the "Unreleased" section of [CHANGELOG.md](./CHANGELOG.md), and [docs/ROADMAP.md](./docs/ROADMAP.md) when the direction matters.
+- **Before starting work:** Find or propose the issue and branch as in section 5. Read the unreleased changes in [changes/](./changes/README.md), and [docs/ROADMAP.md](./docs/ROADMAP.md) when the direction matters.
 - **While working:** When the scope or the plan changes, say so in a comment on the issue (`gh issue comment <n>`) after the owner agrees, so the issue stays the record of what was decided.
-- **After completing a task:** Add user-visible changes to "Unreleased" in [CHANGELOG.md](./CHANGELOG.md) (one line each) and write a decision record for anything a later change should not silently undo. The pull request closes the issue (`Closes #<issue>`); do not close issues by hand. Do not keep a separate progress log.
+- **After completing a task:** Add user-visible changes as one fragment, `changes/<issue>-<topic>.md` (sections and one-line entries, see [changes/README.md](./changes/README.md); the release writes them into CHANGELOG.md), and write a decision record for anything a later change should not silently undo. The pull request closes the issue (`Closes #<issue>`); do not close issues by hand. Do not keep a separate progress log.
 - **Specialized Skills** (in `.agents/skills/`, with pointers in `.claude/skills/` so Claude Code finds them):
   - `houdini-graph-renderer`: drawing the network, coordinates, viewer components.
   - `houdini-python-exporter`: the Houdini exporter, privacy rules, schema versioning.

@@ -42,7 +42,8 @@ Titles are not commit subjects: no `feat(viewer):`.
 ## Templates
 
 Every type ends with a `## Done when` checklist: concrete, checkable items such as tests, a feature file
-in `docs/features/`, a schema bump or a linked pull request closing.
+in `docs/features/`, a schema bump, a changelog fragment in `changes/` for a user-visible change, or a linked
+pull request closing.
 
 ### Bug
 

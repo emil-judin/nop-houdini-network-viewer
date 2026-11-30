@@ -627,7 +627,9 @@ class FieldsTest(unittest.TestCase):
         self.assertEqual(
             set(document), {"schemaVersion", "houdiniVersion", "exportedAt", "exportMode", "icons", "customShapes", "root"}
         )
-        self.assertEqual((document["schemaVersion"], document["houdiniVersion"]), ("1.6.1", "22.0.100"))
+        # The viewer reads schema major 1 (SUPPORTED_SCHEMA_MAJOR); a schema change bumps minor or patch
+        self.assertRegex(nop.SCHEMA_VERSION, r"^1\.[0-9]+\.[0-9]+$")
+        self.assertEqual((document["schemaVersion"], document["houdiniVersion"]), (nop.SCHEMA_VERSION, "22.0.100"))
         exported_at = datetime.datetime.fromisoformat(document["exportedAt"])
         self.assertEqual(exported_at.utcoffset(), datetime.timedelta(0))
         self.assertIsInstance(document["customShapes"], dict)
