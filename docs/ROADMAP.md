@@ -5,8 +5,8 @@ Where NOP stands and where it is heading. Open work is in the [issues](https://g
 ## Current state
 
 - **Version:** `0.1.0-alpha.9`, a tester release. The playground is hosted on GitHub Pages; the npm package is not published yet.
-- **Schema:** `1.6.1` on `main` (`outsideWires` in 1.5.0, `multiparmIndex` in 1.6.0, `customShapes` filled in 1.6.1), `1.4.0` in the last release ([SCHEMA.md](./SCHEMA.md), machine-readable in `schema/nop-network-1.schema.json`).
-- **Houdini:** the exporter is checked with Houdini 20.5.613, 21.0.671 and 22.0.466 (`npm run test:exporter:houdini`). Houdini 20.0 and earlier are not checked.
+- **Schema:** the version the exporter writes is `SCHEMA_VERSION` in `exporter/nop_exporter.py`; [SCHEMA.md](./SCHEMA.md) marks the version that added each field (machine-readable in `schema/nop-network-1.schema.json`), and the [CHANGELOG](../CHANGELOG.md) lists the schema changes per release.
+- **Houdini:** the versions the exporter is checked with (`npm run test:exporter:houdini`) are in the README's [Compatibility](../README.md#compatibility) table.
 - **Browsers:** checked by the automated browser tests in Chromium, Firefox and WebKit, and in emulated phone and tablet profiles (Pixel 7, iPhone 14, iPad gen 7), and by hand on a physical iPhone 13 and iPad 11. Not checked in Safari on macOS or on a real Android phone yet.
 - **Example networks:** seven guided examples in `fixtures/examples/`, built in Houdini for the playground (the scene stays outside the repository: non-commercial license).
 

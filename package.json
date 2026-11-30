@@ -48,7 +48,8 @@
   "scripts": {
     "dev": "npm run build:exporter && vite",
     "check": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/changelog.mjs --check",
+    "changelog": "node scripts/changelog.mjs",
     "lint:commits": "node scripts/lint_commits.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

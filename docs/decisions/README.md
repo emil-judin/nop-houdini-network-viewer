@@ -21,6 +21,7 @@ Short records of decisions that shape NOP and would be expensive to reverse. Eac
 | [0015](./0015-stubs-for-wires-outside-a-selection.md) | Stubs for wires outside an exported selection | Accepted |
 | [0016](./0016-issues-branches-and-commit-names.md) | Work starts from an issue; branches and commits are named after it | Accepted |
 | [0017](./0017-corrections-become-checks.md) | Corrections become checks | Accepted |
+| [0018](./0018-changelog-fragments.md) | Changelog entries are fragments; the roadmap does not repeat versions | Accepted |
 
 ## Add a record
 

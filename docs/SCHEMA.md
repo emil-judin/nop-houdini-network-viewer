@@ -138,6 +138,6 @@ Guarantees:
 1. **Every viewer reads every export of its major version.** A file exported years ago with schema `1.0.0` keeps working in the newest `1.x` viewer. Files people host on their own sites never need a re-export because of a viewer update.
 2. **A newer major is refused with a clear message**, never misread: the viewer shows "made by a newer NOP exporter, update the NOP viewer" instead of a broken network.
 3. **A schema `2.0.0` ships with a viewer that still reads `1.x`** (by converting old files on load), so embeds keep working during the change. Dropping `1.x` support would itself be a major release of the package.
-4. Every schema change is listed in `CHANGELOG.md` and in this document.
+4. Every schema change is listed in this document and in `CHANGELOG.md` (until its release, in the pull request's fragment in `changes/`). The pull request that changes the schema bumps `SCHEMA_VERSION`.
 
 While NOP is in `0.x` alpha these rules already apply to the schema; the React component API may still change between alpha releases.
