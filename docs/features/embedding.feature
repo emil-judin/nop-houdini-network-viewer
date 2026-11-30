@@ -142,7 +142,7 @@ Feature: Embed the viewer on other websites
 
   @unit @NOP-EMB-023 @fixed-S-03
   Scenario: Oversized or slow files are refused
-    Given a response larger than 100 MB, or one that takes longer than 30 seconds
+    Given a response larger than 10 MB, or one that takes longer than 30 seconds
     When the network is downloaded
     Then the download stops with a readable message
     And a response without a declared length is refused once it is read and too large

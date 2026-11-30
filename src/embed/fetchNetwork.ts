@@ -1,8 +1,8 @@
 /**
- * Largest network file the viewer reads (100 MB). Real exports are a few MB; anything much larger
+ * Largest network file the viewer reads (10 MB). Real exports are a few MB; anything much larger
  * would freeze the visitor's tab while it is parsed.
  */
-export const MAX_NETWORK_BYTES = 100 * 1024 * 1024;
+export const MAX_NETWORK_BYTES = 10 * 1024 * 1024;
 
 /** Time after which a network download is given up (30 seconds). */
 export const NETWORK_TIMEOUT_MS = 30_000;

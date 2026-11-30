@@ -118,13 +118,13 @@ describe('fetchNetworkJson', () => {
 
   it('NOP-EMB-023 and S-03: refuses files larger than the limit', async () => {
     respond('{}', { headers: { 'content-length': String(MAX_NETWORK_BYTES + 1) } });
-    await expect(fetchNetworkJson('big.json')).rejects.toThrow('is larger than 100 MB');
+    await expect(fetchNetworkJson('big.json')).rejects.toThrow('is larger than 10 MB');
   });
 
   it('NOP-EMB-023: refuses a file without a declared length once it is read and too large', async () => {
     respond('x'.repeat(16));
     vi.spyOn(Response.prototype, 'text').mockResolvedValue({ length: MAX_NETWORK_BYTES + 1 } as unknown as string);
-    await expect(fetchNetworkJson('chunked.json')).rejects.toThrow('is larger than 100 MB');
+    await expect(fetchNetworkJson('chunked.json')).rejects.toThrow('is larger than 10 MB');
   });
 
   it('NOP-EMB-020: a failed request (CORS or offline) names cross-origin requests', async () => {

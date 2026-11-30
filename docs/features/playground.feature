@@ -109,8 +109,8 @@ Feature: Playground web app
 
   @component @NOP-PG-049
   Scenario: An oversized file is refused before it is read
-    When the visitor opens a file larger than 100 MB
-    Then the error bar says it is larger than 100 MB, more than the viewer can show
+    When the visitor opens a file larger than 10 MB
+    Then the error bar says it is larger than 10 MB, more than the viewer can show
     And the file is never read into memory
 
   @NOP-PG-050

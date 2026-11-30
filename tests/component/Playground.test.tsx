@@ -70,16 +70,16 @@ describe('playground', () => {
     expect(await screen.findByRole('textbox', { name: /What worked/ })).toBeTruthy();
   });
 
-  it('NOP-PG-049: a file larger than 100 MB is refused before it is read', async () => {
+  it('NOP-PG-049: a file larger than 10 MB is refused before it is read', async () => {
     await renderPlayground();
     const file = new File(['{}'], 'huge-network.json', { type: 'application/json' });
-    Object.defineProperty(file, 'size', { value: 101 * 1024 * 1024 });
+    Object.defineProperty(file, 'size', { value: 11 * 1024 * 1024 });
     const read = vi.fn(() => Promise.resolve('{}'));
     Object.defineProperty(file, 'text', { value: read });
     const input = document.querySelector('input[type="file"]') as HTMLInputElement;
     fireEvent.change(input, { target: { files: [file] } });
     expect((await screen.findByRole('alert')).textContent).toContain(
-      'huge-network.json is larger than 100 MB, which is more than the viewer can show.',
+      'huge-network.json is larger than 10 MB, which is more than the viewer can show.',
     );
     expect(read).not.toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: /huge-network\.json/ })).toBeNull();
