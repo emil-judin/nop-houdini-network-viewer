@@ -127,12 +127,11 @@ function render() {
     '',
     '## Libraries bundled in the web component and the playground',
     '',
-    '| Package | Version | License |',
-    '| --- | --- | --- |',
+    '| Package | License |',
+    '| --- | --- |',
   );
   for (const name of packages) {
-    const json = packageJson(name);
-    lines.push(`| ${name} | ${json.version} | ${json.license} |`);
+    lines.push(`| ${name} | ${packageJson(name).license} |`);
   }
   lines.push('', '## License texts', '', '### Fonts', '');
   for (const font of fontList)
