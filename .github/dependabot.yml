@@ -7,6 +7,14 @@ updates:
       interval: weekly
     commit-message:
       prefix: "build(deps)"
+    # Playwright 1.65 ships a Firefox (159) that crashes in the axe scans (#49, upstream
+    # microsoft/playwright#43967, fixed for the next release). This rule only matches 1.65, so it
+    # expires by itself: 1.66 arrives as a normal update, and CI shows whether the crash is gone.
+    ignore:
+      - dependency-name: "@playwright/test"
+        versions: ["1.65.x"]
+      - dependency-name: playwright-core
+        versions: ["1.65.x"]
     groups:
       # TypeScript and ESLint move together with the lint plugins that support them, all update
       # types in one pull request each. A new major (TypeScript 7, ESLint 10) can wait there with
