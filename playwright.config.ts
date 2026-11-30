@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { ORIGIN } from './tests/e2e/origins';
 
 /**
  * Browser tests (`npm.cmd run test:e2e`) for the playground, the `?embed=true` page and the
@@ -6,7 +7,8 @@ import { defineConfig, devices } from '@playwright/test';
  * The specs follow `docs/features/` (scenario IDs in the test names).
  *
  * First run: `npx playwright install` (downloads the browsers). The web server builds the
- * playground and the library, then serves them with `tests/e2e/server.mjs`.
+ * playground and the library, then serves them with `tests/e2e/server.mjs`, on port 4173 or
+ * `NOP_E2E_PORT` (see `tests/e2e/origins.ts`), so two checkouts can run the tests side by side.
  */
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -18,7 +20,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: ORIGIN,
     trace: 'retain-on-failure',
     // The playground's welcome card and embed tip count as already seen, so they do not cover the
     // page in every test; `NOP-PG-015` and `NOP-PG-047` clear these to test them
@@ -26,7 +28,7 @@ export default defineConfig({
       cookies: [],
       origins: [
         {
-          origin: 'http://localhost:4173',
+          origin: ORIGIN,
           localStorage: [
             { name: 'nop-playground-welcome-seen', value: '1' },
             { name: 'nop-playground-embed-hint-seen', value: '1' },
@@ -45,7 +47,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build:lib && npm run build && node tests/e2e/server.mjs',
-    url: 'http://localhost:4173/',
+    url: `${ORIGIN}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
   },
