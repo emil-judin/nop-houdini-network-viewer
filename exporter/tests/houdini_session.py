@@ -3,8 +3,10 @@ Exporter tests in a real Houdini session (hython), next to the fake `hou` tests 
 
 The fake `hou` only knows what the tests tell it; these tests ask Houdini itself: real node types,
 connectors, flags, assets, network items and parameters. Run them with `npm run test:exporter:houdini`
-(it finds hython, then checks the exports against the JSON Schema and the viewer's normalizer), or
-directly: `hython exporter/tests/houdini_session.py`.
+(it finds hython, starts it in a temporary folder, then checks the exports against the JSON Schema and
+the viewer's normalizer), or directly: `hython exporter/tests/houdini_session.py`. A direct run from the
+repository root leaves `data/biome/` there (the SideFX Labs biome node writes it next to the unsaved
+scene); start it from another folder, or use the npm script.
 
 The file name does not start with `test`, so `npm run test:exporter` (plain Python) never picks it up.
 With `NOP_HOUDINI_EXPORT_DIR` set, every export is also written there as `<name>.json`.

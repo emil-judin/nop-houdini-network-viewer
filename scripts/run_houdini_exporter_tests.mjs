@@ -3,7 +3,10 @@
  *
  * 1. Finds hython: `HYTHON` if set, else the newest Houdini installed in the usual place.
  * 2. Runs `exporter/tests/houdini_session.py` in it, which builds networks with real Houdini nodes,
- *    exports them and checks the result, and writes every export to a temporary folder.
+ *    exports them and checks the result, and writes every export to a temporary folder. hython starts
+ *    in another temporary folder: the scene is never saved, so `$HIP` is that folder, and files some
+ *    nodes write next to the scene (the SideFX Labs biome node writes `data/biome/`) stay out of the
+ *    repository.
  * 3. Checks those exports against the JSON Schema and the viewer's normalizer
  *    (`tests/unit/houdiniExportContract.test.ts`).
  *
@@ -12,7 +15,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 /** Install folders to search, each with the path of hython inside a Houdini folder. */
 const INSTALLS = {
@@ -49,11 +52,14 @@ if (!hython || !existsSync(hython)) {
 }
 
 const exportDir = mkdtempSync(join(tmpdir(), 'nop-houdini-exports-'));
+// hython's working folder, and so `$HIP` of the unsaved scene
+const workDir = mkdtempSync(join(tmpdir(), 'nop-houdini-work-'));
+const sessionScript = resolve('exporter/tests/houdini_session.py');
 const env = { ...process.env, NOP_HOUDINI_EXPORT_DIR: exportDir };
 let status = 1;
 try {
   console.log(`Exporter tests in ${hython}`);
-  const session = spawnSync(hython, ['exporter/tests/houdini_session.py'], { stdio: 'inherit', env });
+  const session = spawnSync(hython, [sessionScript], { stdio: 'inherit', env, cwd: workDir });
   if (session.error) throw session.error;
   status = session.status ?? 1;
   if (status === 0) {
@@ -66,5 +72,6 @@ try {
   }
 } finally {
   rmSync(exportDir, { recursive: true, force: true });
+  rmSync(workDir, { recursive: true, force: true });
 }
 process.exit(status);
