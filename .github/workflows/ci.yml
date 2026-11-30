@@ -1,12 +1,20 @@
-# Checks every push and pull request: typecheck, lint, unit and component tests, exporter tests,
-# both builds, and browser tests. Protect `main` with this workflow once the repository is public
-# (Settings > Branches > require the "verify" and "browser" checks).
+# Checks pull requests and main: typecheck, lint, unit and component tests, exporter tests, both
+# builds, and browser tests.
+# - pull_request: every push to a pull request branch runs verify, commits and browser once. A newer
+#   push cancels the older run of the same pull request.
+# - push to main: every merge commit runs verify and browser and is never cancelled, so a clash between
+#   two pull requests that each passed on their own shows up on main.
+# - workflow_dispatch: run by hand on any branch (Actions > CI > Run workflow), for a branch without a
+#   pull request.
+# Protect `main` with this workflow (Settings > Branches): require the "verify" and "browser" checks,
+# and leave "Require branches to be up to date before merging" off, so a merge never forces a rebase
+# of every other pull request.
 # Actions are pinned to full commit SHAs (Dependabot keeps them current, see .github/dependabot.yml).
 name: CI
 
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -14,8 +22,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
