@@ -3,7 +3,7 @@
  * (gitignored): the Houdini package. Unzipped into the Houdini `packages` folder, it gives
  * `packages/nop.json` and `packages/nop/` (shelf, icon, `scripts/python/nop_exporter.py`).
  *
- * Runs before `npm.cmd run dev` and `npm.cmd run build`. Plain Node, no dependencies: the zip is
+ * Runs before `npm run dev` and `npm run build`. Plain Node, no dependencies: the zip is
  * written by hand (deflate from `node:zlib`).
  */
 import { execFileSync } from 'node:child_process';

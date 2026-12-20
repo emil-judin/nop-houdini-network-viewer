@@ -2,8 +2,8 @@
  * Prints the Subresource Integrity hash of the built web component, for the README, the CHANGELOG
  * and the Embed dialog at release time:
  *
- *   npm.cmd run build:lib
- *   npm.cmd run sri
+ *   npm run build:lib
+ *   npm run sri
  *
  * Embedders then pin the exact bytes they load from the CDN:
  *   <script type="module" src=".../web-component.js" integrity="sha384-..." crossorigin="anonymous"></script>
@@ -20,7 +20,7 @@ const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const ENTRY = join(DIST, 'web-component.js');
 
 if (!existsSync(ENTRY)) {
-  console.error('dist/web-component.js is missing. Run `npm.cmd run build:lib` first.');
+  console.error('dist/web-component.js is missing. Run `npm run build:lib` first.');
   process.exit(1);
 }
 

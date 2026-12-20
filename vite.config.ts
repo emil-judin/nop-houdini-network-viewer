@@ -200,7 +200,7 @@ export default defineConfig(({ mode }) => ({
   // Relative asset URLs, so the playground also works from a sub-path such as GitHub Pages (`/<repo>/`)
   base: './',
   build: {
-    // `dist/` belongs to the library build (`npm.cmd run build:lib`)
+    // `dist/` belongs to the library build (`npm run build:lib`)
     outDir: 'dist-playground',
     // Two pages: the playground and the example page its Embed button opens
     rolldownOptions: {
