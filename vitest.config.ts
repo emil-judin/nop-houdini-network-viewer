@@ -2,9 +2,9 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 /**
- * Unit and component tests (`npm.cmd test`). Unit tests run in Node; component tests opt into a
+ * Unit and component tests (`npm test`). Unit tests run in Node; component tests opt into a
  * browser-like DOM with `// @vitest-environment jsdom` at the top of the file. Browser tests are
- * Playwright specs in `tests/e2e/` (`npm.cmd run test:e2e`). Scenario IDs (`NOP-CONV-010`) refer to
+ * Playwright specs in `tests/e2e/` (`npm run test:e2e`). Scenario IDs (`NOP-CONV-010`) refer to
  * the feature files in `docs/features/`.
  */
 export default defineConfig({

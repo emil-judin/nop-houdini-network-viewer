@@ -1,6 +1,6 @@
 // ESLint flat config for NOP: TypeScript, React hooks rules (a missing hook dependency shipped once),
 // accessibility checks for JSX, and the AGENTS.md rules that a check can enforce. Run with
-// `npm.cmd run lint`. When an agent or a review corrects the same mistake twice, add a rule here
+// `npm run lint`. When an agent or a review corrects the same mistake twice, add a rule here
 // instead of another line in AGENTS.md: a lint error tells the next agent what to do.
 import js from '@eslint/js';
 import jsxA11y from 'eslint-plugin-jsx-a11y';

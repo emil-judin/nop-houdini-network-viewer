@@ -1,5 +1,5 @@
 /**
- * Starts Vitest (`npm.cmd test`) from the project folder spelled as the file system spells it.
+ * Starts Vitest (`npm test`) from the project folder spelled as the file system spells it.
  *
  * A Windows terminal opened in `c:\...` with a lower-case drive letter (VS Code does that) makes
  * Vitest load its runner twice, once per spelling of the path, and then every suite fails with

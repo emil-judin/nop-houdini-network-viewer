@@ -25,7 +25,7 @@ NOP's tests follow the Gherkin feature list in [features/](./features/). Test na
 The browser tests serve the builds of their own checkout on port 4173, and the same files on 4174 as a second origin for cross-site cases (`tests/e2e/server.mjs`). Outside CI, Playwright reuses a server that already listens on that port, so a second checkout (for example a git worktree) running `npm run test:e2e` at the same time would test the first checkout's build, or fail when that server stops. Give each checkout its own port with `NOP_E2E_PORT`; the second origin is the next port, so keep the ports at least two apart:
 
 ```powershell
-$env:NOP_E2E_PORT = 4273; npm.cmd run test:e2e
+$env:NOP_E2E_PORT = 4273; npm run test:e2e
 ```
 
 `tests/e2e/origins.ts` reads the variable for the Playwright config and the specs; `server.mjs` reads it too.

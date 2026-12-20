@@ -144,18 +144,18 @@ Continue to Stage 4 right away.
 
 ## Stage 4: Run the tests
 
-Run from the repository root (Windows PowerShell: `npm.cmd`, separate commands with `;`).
+Run from the repository root (in Windows PowerShell 5.1, separate commands with `;`).
 
 1. Typecheck and lint the tests (the build step for tests)
-   - `npm.cmd run check` (includes `tests/` through `tsconfig.test.json`)
-   - `npm.cmd run lint`
+   - `npm run check` (includes `tests/` through `tsconfig.test.json`)
+   - `npm run lint`
 2. Run only the new tests first
-   - Component: `npm.cmd test -- tests/component/<file>` or `npm.cmd test -- -t "NOP-XXX-000"`
-   - Browser: `npm.cmd run test:e2e -- tests/e2e/<file> --project=chromium` (add `-g "NOP-XXX-000"` to
+   - Component: `npm test -- tests/component/<file>` or `npm test -- -t "NOP-XXX-000"`
+   - Browser: `npm run test:e2e -- tests/e2e/<file> --project=chromium` (add `-g "NOP-XXX-000"` to
      narrow it). The web server builds the library and playground itself.
    - Exporter: `python -m unittest discover -s exporter/tests -k <TestName>`
-3. Then the whole layer: `npm.cmd test`, `npm.cmd run test:exporter`, and for browser tests
-   `npm.cmd run test:e2e` across all projects (on a busy machine `--workers=1`).
+3. Then the whole layer: `npm test`, `npm run test:exporter`, and for browser tests
+   `npm run test:e2e` across all projects (on a busy machine `--workers=1`).
 4. On failure
    - Read the output (for Playwright, the trace kept on failure).
    - Fix the test when the test is wrong. When the test exposes a real bug, say so, fix the production

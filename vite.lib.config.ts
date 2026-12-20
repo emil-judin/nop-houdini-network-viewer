@@ -139,7 +139,7 @@ function nameChunks(folder = ''): Plugin {
 }
 
 /**
- * Library builds (`npm.cmd run build:lib` runs both modes into `dist/`):
+ * Library builds (`npm run build:lib` runs both modes into `dist/`):
  *
  * - `--mode npm`: ES + CommonJS modules for React apps (`dist/index.js`, `dist/index.cjs`) and the
  *   stylesheet `dist/style.css`. React, React Flow, Lucide and html-to-image (screenshots) stay

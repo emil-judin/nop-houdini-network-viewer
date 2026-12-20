@@ -28,8 +28,6 @@ npm run build          # playground with the exporter download (dist-playground/
 npm run build:lib      # npm package and web component (dist/)
 ```
 
-On Windows PowerShell use `npm.cmd` if script execution is blocked.
-
 ## Rules
 
 - **View-only:** the viewer never edits a network (no dragging, wiring, flag toggling or parameter editing).

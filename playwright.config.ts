@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 import { ORIGIN } from './tests/e2e/origins';
 
 /**
- * Browser tests (`npm.cmd run test:e2e`) for the playground, the `?embed=true` page and the
+ * Browser tests (`npm run test:e2e`) for the playground, the `?embed=true` page and the
  * `<houdini-network>` web component, in every target browser and on phone and tablet profiles.
  * The specs follow `docs/features/` (scenario IDs in the test names).
  *
