@@ -30,6 +30,8 @@ NOP (Net OPerator) shows your Houdini networks on any page, styled like Houdini'
 
 Alpha, tester release. The npm package is not published yet. The JSON format and the component API can change between `0.x` releases; see the [changelog](./CHANGELOG.md).
 
+Most of the code was written with AI coding tools, as an experiment in how fast a tool like this can be built.
+
 ## Compatibility
 
 | | Checked | Not checked yet |
