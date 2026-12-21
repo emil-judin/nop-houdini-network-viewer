@@ -164,10 +164,10 @@ Feature: Playground web app
     When the playground loads
     Then "Welcome" opens like a desktop app's start screen, with a picture banner with the NOP logo and name, like Houdini's Start Here window
     And the left column has "Your networks" (Get the exporter, Open a network file, Embed on your website) and "Learn more" (Docs and GitHub, in a new tab)
-    And "How it works" on the right says what NOP is (an interactive view of Houdini node networks to browse parameters, open subnetworks and read VEX, all in the browser, no Houdini needed) and shows three steps with round icons, without numbers, side by side and centered on wide screens and stacked on narrow ones: "Export from Houdini", "Embed on your website" and "Explore", then a note that a file opened here never leaves the browser
+    And the right column says what NOP is (an interactive view of Houdini node networks to browse parameters, open subnetworks and read VEX) and how it gets there (the shelf tool in Houdini, one line of HTML on the site), above a short muted clip of a network on an example portfolio page that plays in a loop, or stays on its first frame with player controls when the visitor asks for reduced motion
     And the card does not list the examples (they are in the Networks pane)
     And its footer says it is not affiliated with or endorsed by SideFX, beside "Start exploring"
-    And on phones the columns stack: the links first, then "How it works", and on screens lower than 560 pixels the banner is left out
+    And on phones the columns stack: the links first, then the text and the clip, and on screens lower than 560 pixels the banner is left out
     When the visitor clicks "Start exploring" (or presses Escape)
     Then the card closes and does not come back on the next visit
     When the visitor clicks "Help" in the Networks pane

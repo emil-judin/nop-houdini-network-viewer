@@ -1,9 +1,12 @@
 import React from 'react';
-import { BookOpen, Code2, Download, Eye, FileUp, Lock, Network } from 'lucide-react';
+import { BookOpen, Code2, Download, FileUp } from 'lucide-react';
 import { TOUCH_TARGET } from './touchTarget';
 import { EXAMPLE_SITE_PAGE } from './examples';
 import { PlaygroundBanner } from './PlaygroundBanner';
 import { PlaygroundDialog } from './PlaygroundDialog';
+import { useMediaQuery } from './useMediaQuery';
+import demoVideo from './assets/welcome-demo.mp4';
+import demoPoster from './assets/welcome-demo-poster.jpg';
 
 /** Props for {@link WelcomeDialog}. */
 export interface WelcomeDialogProps {
@@ -58,38 +61,35 @@ const LinkIcon: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 /**
- * One step of "How it works": a blue icon circle (the blue of the card's main button), a title and a
- * sentence. On wide screens the steps stand side by side, circle and text centered in their columns,
- * and all but the last draw a dashed line across to the next circle, so the three read as one flow.
- * The line starts 8px after this circle and ends 8px before the next one: one column plus the 14px
- * gap, minus a 40px circle and two 8px spaces, is `100% - 42px`. On narrower screens the steps
- * stack, icon beside the text.
+ * Short clip of NOP on a website (made from `docs/assets/nop-demo.gif`): it plays muted in a loop. With
+ * reduced motion it stays on its first frame and shows the player controls instead.
  */
-const Step: React.FC<{ icon: React.ReactNode; title: string; last?: boolean; children: React.ReactNode }> = ({
-  icon,
-  title,
-  last = false,
-  children,
-}) => (
-  <li className="relative flex gap-3 md:flex-col md:gap-2.5">
-    <div className="flex md:justify-center" aria-hidden="true">
-      <span className="flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-[#474e62] text-white">{icon}</span>
-      {!last && (
-        <span className="hidden md:block absolute top-4.75 left-[calc(50%+28px)] w-[calc(100%-42px)] border-t-2 border-dashed border-[#5a5a5a]" />
-      )}
-    </div>
-    <div className="pt-0.5 md:pt-0 md:text-center">
-      <p className="text-[14px] font-bold text-white">{title}</p>
-      <p className="mt-0.75 text-[13px] leading-[1.45] text-[#bdbdbd]">{children}</p>
-    </div>
-  </li>
-);
+const DemoVideo: React.FC = () => {
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  return (
+    <video
+      key={reduceMotion ? 'still' : 'playing'}
+      src={demoVideo}
+      poster={demoPoster}
+      width={800}
+      height={504}
+      muted
+      loop
+      playsInline
+      autoPlay={!reduceMotion}
+      controls={reduceMotion}
+      preload="metadata"
+      aria-label="A Houdini network embedded on an example portfolio page: clicking nodes shows their parameters, a subnetwork opens, and a wrangle shows its VEX"
+      className="block w-full max-w-[400px] mx-auto h-auto rounded-[3px] border border-[#1f1f1f] bg-black"
+    />
+  );
+};
 
 /**
  * Start screen on the first visit (and from the Help button), like a desktop app's splash: the
  * banner on top, then on the left the links for the visitor's own networks (exporter, open a file,
- * embed on a site) and to the docs and GitHub, and on the right what NOP is and how it works in
- * three steps (export, embed, explore). On phones the columns stack, links first.
+ * embed on a site) and to the docs and GitHub, and on the right what NOP is and a short clip of it
+ * on a website. On phones the columns stack, links first.
  */
 export const WelcomeDialog: React.FC<WelcomeDialogProps> = ({ open, onClose, onOpenExporter, onOpenFile }) => {
   return (
@@ -155,32 +155,16 @@ export const WelcomeDialog: React.FC<WelcomeDialogProps> = ({ open, onClose, onO
 
           <section
             aria-labelledby="welcome-how"
-            className="flex-1 min-w-0 flex flex-col gap-3.5 px-2 sm:px-0 sm:border-l sm:border-[#3a3a3a] sm:pl-4.5"
+            className="flex-1 min-w-0 flex flex-col gap-2.5 px-2 sm:px-0 sm:border-l sm:border-[#3a3a3a] sm:pl-4.5"
           >
-            <div>
-              <GroupTitle id="welcome-how" className="">
-                How it works
-              </GroupTitle>
-              <p className="text-[13px] leading-[1.5] text-[#d6d6d6]">
-                An interactive view for your Houdini node networks: browse parameters, open subnetworks and read VEX.
-                All in the browser, no Houdini needed.
-              </p>
-            </div>
-            <ol className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-              <Step icon={<Network className="w-5 h-5" strokeWidth={2.2} />} title="Export from Houdini">
-                Click the NOP shelf tool. The network is saved as one JSON file.
-              </Step>
-              <Step icon={<Code2 className="w-5 h-5" strokeWidth={2.2} />} title="Embed on your website">
-                Add the file to your site with one line of HTML using the web component.
-              </Step>
-              <Step icon={<Eye className="w-5 h-5" strokeWidth={2.2} />} title="Explore" last>
-                Visitors can pan, zoom, open subnetworks and read parameters and VEX
-              </Step>
-            </ol>
-            <p className="flex items-center gap-2 px-2.5 py-2 rounded-[3px] bg-[#262626] text-[12px] leading-[1.4] text-[#b0b0b0]">
-              <Lock className={`w-3.5 h-3.5 shrink-0 text-[#a9b8e6]`} aria-hidden="true" />
-              Try your file here first. It never leaves your browser.
+            <h3 id="welcome-how" className="sr-only">
+              How it works
+            </h3>
+            <p className="text-[13px] leading-[1.5] text-[#d6d6d6]">
+              An interactive view for your Houdini node networks: browse parameters, open subnetworks and read VEX.
+              Export with the shelf tool in Houdini, then put the file on your site with one line of HTML.
             </p>
+            <DemoVideo />
           </section>
         </div>
       </div>
