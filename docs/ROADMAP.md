@@ -35,6 +35,7 @@ Not planned yet; open an issue when one becomes real work.
 - Houdini's light color scheme.
 - An upload and share service with short links (needs a server, storage and moderation).
 - Show the NOP icon in Houdini's shelf as SVG (the shelf uses a PNG for now).
+- A showcase video in the playground's welcome card, made for that spot, in place of the clip cut from the README demo GIF ([#99](https://github.com/emil-judin/nop-houdini-network-viewer/issues/99)).
 - ArtStation support, see the next section.
 
 ## ArtStation (bigger scope)
