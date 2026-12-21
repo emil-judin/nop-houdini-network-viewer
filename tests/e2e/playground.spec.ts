@@ -670,11 +670,13 @@ test.describe('first visit', () => {
     await page.goto('/?example=start');
     const welcome = page.getByRole('dialog', { name: 'Welcome' });
     await expect(welcome).toBeVisible();
-    // The card explains NOP in three steps instead of listing the examples
+    // The card explains NOP in two sentences and a short clip instead of listing the examples
     const how = welcome.getByRole('region', { name: 'How it works' });
-    await expect(how).toContainText('No Houdini needed', { ignoreCase: true });
-    await expect(how.getByRole('listitem')).toHaveText([/^Export from Houdini/, /^Embed on your website/, /^Explore/]);
-    await expect(how).toContainText('never leaves your browser');
+    await expect(how).toContainText('An interactive view for your Houdini node networks');
+    await expect(how).toContainText('one line of HTML');
+    const clip = how.locator('video');
+    await expect(clip).toHaveAttribute('aria-label', /example portfolio page/);
+    expect(await clip.evaluate((video: HTMLVideoElement) => video.muted && video.loop)).toBe(true);
     await expect(welcome.getByRole('button', { name: 'Start Here' })).toHaveCount(0);
     await expect(welcome).toContainText('Not affiliated with or endorsed by SideFX');
     await expect(welcome.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', /github\.com\/emil-judin\/nop-houdini-network-viewer#documentation$/);
